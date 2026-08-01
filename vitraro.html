@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vitraro — Premium UV Glass Decorations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#ffffff;
+  --mist:#f4f5f7;
+  --mist-2:#eceef1;
+  --ink:#1b2430;
+  --ink-soft:#5b6472;
+  --line:#e2e5ea;
+  --blue:#2c5a82;
+  --blue-deep:#1f4260;
+  --blue-glass:rgba(72,140,190,0.16);
+  --green:#1f7a53;
+  --green-deep:#175f41;
+  --radius-lg:22px;
+  --radius-md:14px;
+  --radius-sm:8px;
+  --shadow-soft:0 10px 30px rgba(27,36,48,0.06);
+  --shadow-lift:0 20px 50px rgba(27,36,48,0.12);
+  --font-display:'Fraunces', serif;
+  --font-body:'Manrope', sans-serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; font-family:var(--font-body); color:var(--ink); background:var(--white);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%; display:block;}
+a{color:inherit; text-decoration:none;}
+button{font-family:inherit; cursor:pointer;}
+h1,h2,h3,h4{font-family:var(--font-display); font-weight:500; margin:0; letter-spacing:-0.01em;}
+p{margin:0; line-height:1.6; color:var(--ink-soft);}
+.container{max-width:1240px; margin:0 auto; padding:0 28px;}
+section{padding:96px 0;}
+.eyebrow{
+  font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--blue);
+  font-weight:700; margin-bottom:14px; display:block;
+}
+.section-head{max-width:640px; margin-bottom:52px;}
+.section-head h2{font-size:clamp(28px,3.4vw,42px); margin-bottom:14px;}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex; align-items:center; gap:8px; padding:14px 26px; border-radius:100px;
+  font-weight:700; font-size:14.5px; border:1px solid transparent; transition:all .25s ease;
+}
+.btn-primary{background:var(--blue); color:#fff;}
+.btn-primary:hover{background:var(--blue-deep); transform:translateY(-2px); box-shadow:var(--shadow-lift);}
+.btn-ghost{background:transparent; color:var(--ink); border-color:var(--line);}
+.btn-ghost:hover{border-color:var(--ink); transform:translateY(-2px);}
+.btn-green{background:var(--green); color:#fff;}
+.btn-green:hover{background:var(--green-deep); transform:translateY(-2px); box-shadow:var(--shadow-lift);}
+.btn-sm{padding:9px 16px; font-size:13px; border-radius:100px;}
+.btn-block{width:100%; justify-content:center;}
+.btn[disabled]{opacity:.45; pointer-events:none;}
+
+/* ---------- Header ---------- */
+header{
+  position:sticky; top:0; z-index:500; background:rgba(255,255,255,0.86); backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex; align-items:center; justify-content:space-between; padding:16px 28px; max-width:1240px; margin:0 auto;}
+.logo{display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-size:22px; font-weight:600;}
+.logo-mark{width:30px;height:30px; border-radius:8px; background:linear-gradient(135deg,#dceaf5,#8fb8d6); position:relative; box-shadow:inset 0 0 0 1px rgba(255,255,255,0.6);}
+.logo-mark:after{content:"";position:absolute; inset:5px; border-radius:4px; background:linear-gradient(160deg, rgba(255,255,255,0.85), transparent 60%);}
+.nav-links{display:flex; align-items:center; gap:30px; font-size:14.5px; font-weight:600;}
+.nav-links a{color:var(--ink-soft); transition:color .2s;}
+.nav-links a:hover{color:var(--ink);}
+.nav-links.open{display:flex;}
+.nav-actions{display:flex; align-items:center; gap:14px;}
+.lang-switch{display:flex; border:1px solid var(--line); border-radius:100px; padding:3px; gap:2px;}
+.lang-switch button{border:none; background:transparent; padding:6px 12px; border-radius:100px; font-size:13px; font-weight:700; color:var(--ink-soft);}
+.lang-switch button.active{background:var(--ink); color:#fff;}
+.icon-btn{position:relative; width:42px; height:42px; border-radius:100px; border:1px solid var(--line); background:#fff; display:flex; align-items:center; justify-content:center;}
+.icon-btn:hover{border-color:var(--ink);}
+.badge{position:absolute; top:-6px; right:-6px; background:var(--green); color:#fff; font-size:11px; font-weight:800; width:19px; height:19px; border-radius:50%; display:flex; align-items:center; justify-content:center;}
+.menu-toggle{display:none;}
+
+/* ---------- Hero ---------- */
+.hero{padding:64px 0 40px; overflow:hidden;}
+.hero-grid{display:grid; grid-template-columns:1.05fr 1fr; gap:64px; align-items:center;}
+.hero h1{font-size:clamp(36px,4.6vw,58px); line-height:1.08;}
+.hero p.lead{font-size:18px; margin-top:22px; max-width:460px;}
+.hero-actions{display:flex; gap:14px; margin-top:34px; flex-wrap:wrap;}
+.hero-visual{position:relative; aspect-ratio:4/5; border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-lift);}
+.glass-frame{
+  position:relative; border-radius:var(--radius-lg); overflow:hidden; background:#0d1a24;
+}
+.glass-frame img{width:100%; height:100%; object-fit:cover;}
+.glass-frame:before{ /* gloss sweep */
+  content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+  background:linear-gradient(120deg, rgba(255,255,255,0.38) 0%, rgba(255,255,255,0.08) 18%, transparent 34%, transparent 62%, rgba(255,255,255,0.12) 78%, rgba(255,255,255,0.02) 100%);
+}
+.glass-frame:after{ /* edge + thickness */
+  content:""; position:absolute; inset:0; z-index:3; pointer-events:none; border-radius:inherit;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.55), inset 0 0 0 7px rgba(255,255,255,0.06), inset 0 -30px 50px rgba(0,0,0,0.18);
+}
+.glass-caption{position:absolute; left:20px; bottom:20px; z-index:4; background:rgba(20,28,38,0.55); backdrop-filter:blur(6px); color:#fff; padding:10px 16px; border-radius:100px; font-size:12.5px; font-weight:700;}
+
+/* ---------- Trust strip ---------- */
+.trust-strip{border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--mist);}
+.trust-row{display:flex; justify-content:space-between; padding:22px 0; flex-wrap:wrap; gap:16px;}
+.trust-item{display:flex; align-items:center; gap:10px; font-size:13.5px; font-weight:700; color:var(--ink-soft);}
+.trust-item .dot{width:6px;height:6px;border-radius:50%;background:var(--green);}
+
+/* ---------- Product grid ---------- */
+.tabs{display:flex; gap:10px; margin-bottom:36px; flex-wrap:wrap;}
+.tab{padding:10px 18px; border-radius:100px; border:1px solid var(--line); background:#fff; font-size:13.5px; font-weight:700; color:var(--ink-soft);}
+.tab.active{background:var(--ink); color:#fff; border-color:var(--ink);}
+.grid{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+.card{background:#fff; border-radius:var(--radius-lg); border:1px solid var(--line); overflow:hidden; transition:transform .3s ease, box-shadow .3s ease;}
+.card:hover{transform:translateY(-6px); box-shadow:var(--shadow-lift);}
+.card-media{aspect-ratio:5/4; position:relative;}
+.card-body{padding:20px 22px 22px;}
+.card-cat{font-size:11px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--blue); margin-bottom:6px; display:block;}
+.card-body h3{font-size:18px; margin-bottom:6px;}
+.card-body p{font-size:13.5px; margin-bottom:14px;}
+.card-foot{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+.price{font-family:var(--font-display); font-size:19px; font-weight:600;}
+.card-cta{display:flex; gap:8px;}
+
+/* ---------- Why choose us ---------- */
+.why-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:26px;}
+.why-card{padding:30px 24px; border-radius:var(--radius-md); background:var(--mist); }
+.why-icon{width:44px;height:44px; border-radius:12px; background:var(--blue-glass); display:flex; align-items:center; justify-content:center; margin-bottom:18px; color:var(--blue); font-size:20px;}
+.why-card h4{font-size:16.5px; margin-bottom:8px;}
+.why-card p{font-size:13.5px;}
+
+/* ---------- Custom Designer ---------- */
+.designer{background:var(--mist);}
+.designer-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start;}
+.stage{
+  background:#101a24; border-radius:var(--radius-lg); padding:40px; display:flex; align-items:center; justify-content:center;
+  min-height:520px; position:sticky; top:100px;
+}
+.stage-wrap{display:flex; flex-direction:column; align-items:center; gap:16px; width:100%;}
+.stage-box{position:relative; width:320px; height:420px; max-width:100%;}
+.glass-panel{
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  border-radius:6px; overflow:hidden; background:#182530;
+  transition:width .38s cubic-bezier(.22,.75,.28,1), height .38s cubic-bezier(.22,.75,.28,1);
+  box-shadow:0 30px 60px rgba(0,0,0,0.45); will-change:width,height;
+}
+.glass-panel .ph-empty{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.35); font-size:13px; text-align:center; padding:20px;}
+.glass-panel img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform-origin:center;}
+.glass-panel .gloss{position:absolute; inset:0; z-index:3; pointer-events:none; background:linear-gradient(120deg, rgba(255,255,255,0.32) 0%, transparent 22%, transparent 60%, rgba(255,255,255,0.1) 80%);}
+.glass-panel .edge{position:absolute; inset:0; z-index:4; pointer-events:none; box-shadow:inset 0 0 0 2px rgba(255,255,255,0.5), inset 0 0 0 6px rgba(255,255,255,0.05), inset 0 -20px 40px rgba(0,0,0,0.25);}
+.dim-label{color:rgba(255,255,255,0.55); font-size:12.5px; font-weight:700; letter-spacing:.04em;}
+
+.designer-panel{background:#fff; border-radius:var(--radius-lg); border:1px solid var(--line); padding:32px;}
+.field-group{margin-bottom:26px;}
+.field-group label.title{display:block; font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--ink); margin-bottom:12px;}
+.dropzone{
+  border:2px dashed var(--line); border-radius:var(--radius-md); padding:30px 20px; text-align:center; transition:.2s;
+}
+.dropzone.drag{border-color:var(--blue); background:var(--blue-glass);}
+.dropzone p{font-size:13.5px;}
+.dropzone .dz-icon{font-size:26px; margin-bottom:8px;}
+.size-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;}
+.size-chip{padding:10px 8px; text-align:center; border:1px solid var(--line); border-radius:var(--radius-sm); font-size:12.5px; font-weight:700; color:var(--ink-soft);}
+.size-chip.active{border-color:var(--blue); color:var(--blue); background:var(--blue-glass);}
+.custom-dims{display:flex; gap:10px; margin-top:8px;}
+.custom-label{font-size:12px; color:var(--ink-soft); margin-top:14px; font-weight:600;}
+.dim-input{position:relative; flex:1;}
+.dim-input input{width:100%; padding:10px 38px 10px 12px; border:1px solid var(--line); border-radius:var(--radius-sm); font-size:13.5px; font-family:inherit;}
+.dim-input span{position:absolute; right:12px; top:50%; transform:translateY(-50%); font-size:12px; color:var(--ink-soft); font-weight:700; pointer-events:none;}
+.slider-row{display:flex; align-items:center; gap:12px; margin-bottom:10px;}
+.slider-row span:first-child{font-size:12.5px; color:var(--ink-soft); width:56px;}
+.slider-row input[type=range]{flex:1; accent-color:var(--blue);}
+.tool-row{display:flex; gap:8px; flex-wrap:wrap;}
+.quality-box{padding:12px 16px; border-radius:var(--radius-sm); font-size:13px; font-weight:700; display:flex; align-items:center; gap:8px;}
+.quality-good{background:#e7f5ee; color:var(--green-deep);}
+.quality-ok{background:#eef2f6; color:var(--ink-soft);}
+.quality-warn{background:#fdf1e3; color:#9a5b12;}
+.price-line{display:flex; align-items:baseline; justify-content:space-between; padding-top:18px; border-top:1px solid var(--line); margin-top:8px;}
+.price-line .amount{font-family:var(--font-display); font-size:28px;}
+
+/* ---------- Gallery ---------- */
+.gallery-grid{columns:3; column-gap:22px;}
+.gallery-grid .glass-frame{margin-bottom:22px; break-inside:avoid;}
+
+/* ---------- Support ---------- */
+.support-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px;}
+.faq-item{border-bottom:1px solid var(--line); padding:18px 0;}
+.faq-q{display:flex; justify-content:space-between; align-items:center; font-weight:700; font-size:15px; cursor:pointer;}
+.faq-a{max-height:0; overflow:hidden; transition:max-height .3s ease;}
+.faq-a p{padding-top:10px; font-size:13.8px;}
+.faq-item.open .faq-a{max-height:200px;}
+.faq-item.open .faq-q .chev{transform:rotate(180deg);}
+.chev{transition:transform .25s;}
+.contact-form{display:flex; flex-direction:column; gap:14px;}
+.contact-form input, .contact-form textarea{
+  padding:13px 16px; border:1px solid var(--line); border-radius:var(--radius-sm); font-family:inherit; font-size:14px; width:100%;
+}
+.contact-form textarea{min-height:100px; resize:vertical;}
+.channel-row{display:flex; gap:10px; margin-top:18px; flex-wrap:wrap;}
+.channel-pill{display:flex; align-items:center; gap:8px; padding:10px 16px; border:1px solid var(--line); border-radius:100px; font-size:13px; font-weight:700; color:var(--ink-soft);}
+.hours-box{margin-top:22px; padding:20px; background:var(--mist); border-radius:var(--radius-md); font-size:13.8px;}
+.hours-box div{display:flex; justify-content:space-between; padding:4px 0;}
+
+/* ---------- Footer ---------- */
+footer{background:#12202c; color:#cfd8e0; padding:70px 0 30px; margin-top:40px;}
+.footer-grid{display:grid; grid-template-columns:1.4fr repeat(4,1fr); gap:36px; padding-bottom:44px; border-bottom:1px solid rgba(255,255,255,0.1);}
+.footer-grid h5{color:#fff; font-size:13px; letter-spacing:.06em; text-transform:uppercase; margin-bottom:16px; font-family:var(--font-body); font-weight:800;}
+.footer-grid a{display:block; font-size:13.8px; color:#a9b5c0; padding:5px 0;}
+.footer-grid a:hover{color:#fff;}
+.footer-bottom{display:flex; justify-content:space-between; padding-top:26px; font-size:12.8px; color:#7f8c98; flex-wrap:wrap; gap:10px;}
+.footer-logo{display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-size:21px; color:#fff; margin-bottom:14px;}
+footer p{color:#a9b5c0; font-size:13.5px; max-width:280px;}
+
+/* ---------- Floating call ---------- */
+.floating-call{
+  position:fixed; right:26px; bottom:26px; z-index:600; background:var(--green); color:#fff; padding:15px 22px;
+  border-radius:100px; box-shadow:0 14px 30px rgba(31,122,83,0.4); display:flex; align-items:center; gap:10px; font-weight:800; font-size:14px;
+}
+.floating-call:hover{background:var(--green-deep);}
+
+/* ---------- Basket drawer ---------- */
+.overlay{position:fixed; inset:0; background:rgba(15,20,26,0.4); z-index:700; opacity:0; pointer-events:none; transition:opacity .3s;}
+.overlay.show{opacity:1; pointer-events:auto;}
+.drawer{
+  position:fixed; top:0; right:0; height:100%; width:420px; max-width:92vw; background:#fff; z-index:800;
+  transform:translateX(100%); transition:transform .35s cubic-bezier(.2,.8,.3,1); display:flex; flex-direction:column;
+  box-shadow:-20px 0 50px rgba(0,0,0,0.15);
+}
+.drawer.show{transform:translateX(0);}
+.drawer-head{padding:22px 24px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center;}
+.drawer-body{flex:1; overflow-y:auto; padding:20px 24px;}
+.drawer-foot{padding:22px 24px; border-top:1px solid var(--line);}
+.basket-item{display:flex; gap:14px; padding:16px 0; border-bottom:1px solid var(--line);}
+.basket-item img{width:74px;height:74px; border-radius:10px; object-fit:cover;}
+.basket-item .bi-info{flex:1;}
+.basket-item h4{font-size:14.5px; margin-bottom:4px;}
+.basket-item .meta{font-size:12px; color:var(--ink-soft); margin-bottom:8px;}
+.qty-row{display:flex; align-items:center; gap:10px;}
+.qty-row button{width:26px;height:26px;border-radius:50%; border:1px solid var(--line); background:#fff;}
+.remove-link{font-size:12px; color:#b23b3b; font-weight:700; margin-left:auto;}
+.close-x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line); background:#fff;}
+.empty-basket{text-align:center; padding:60px 10px; color:var(--ink-soft); font-size:14px;}
+
+/* ---------- Modal / Checkout ---------- */
+.modal-overlay{position:fixed; inset:0; background:rgba(15,20,26,0.5); z-index:900; display:none; align-items:center; justify-content:center; padding:20px;}
+.modal-overlay.show{display:flex;}
+.modal{background:#fff; border-radius:var(--radius-lg); width:520px; max-width:100%; max-height:88vh; overflow-y:auto; padding:34px;}
+.modal h3{font-size:24px; margin-bottom:6px;}
+.modal .sub{margin-bottom:24px; font-size:13.8px;}
+.form-row{margin-bottom:14px;}
+.form-row label{display:block; font-size:12.5px; font-weight:800; color:var(--ink-soft); margin-bottom:6px; text-transform:uppercase; letter-spacing:.04em;}
+.form-row input, .form-row textarea{width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:var(--radius-sm); font-family:inherit; font-size:14px;}
+.confirm-box{text-align:center; padding:20px 0;}
+.confirm-box .tick{width:60px;height:60px;border-radius:50%; background:#e7f5ee; color:var(--green-deep); display:flex; align-items:center; justify-content:center; margin:0 auto 18px; font-size:26px;}
+
+/* ---------- Admin ---------- */
+#admin{display:none;}
+#admin.show{display:block;}
+.admin-shell{min-height:100vh; background:var(--mist);}
+.admin-topbar{background:#12202c; color:#fff; padding:16px 28px; display:flex; justify-content:space-between; align-items:center;}
+.admin-wrap{max-width:1100px; margin:0 auto; padding:40px 28px;}
+.admin-card{background:#fff; border-radius:var(--radius-md); border:1px solid var(--line); padding:26px; margin-bottom:24px;}
+.admin-table{width:100%; border-collapse:collapse; font-size:13.5px;}
+.admin-table th{text-align:left; padding:10px 8px; color:var(--ink-soft); font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; border-bottom:1px solid var(--line);}
+.admin-table td{padding:12px 8px; border-bottom:1px solid var(--line); vertical-align:middle;}
+.admin-form-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+.status-select{padding:6px 10px; border-radius:var(--radius-sm); border:1px solid var(--line); font-size:12.5px; font-family:inherit;}
+.login-box{max-width:360px; margin:120px auto; background:#fff; padding:36px; border-radius:var(--radius-lg); border:1px solid var(--line);}
+
+/* ---------- Utility / responsive ---------- */
+.hide-mobile{display:block;}
+@media(max-width:980px){
+  .hero-grid,.designer-grid,.support-grid{grid-template-columns:1fr;}
+  .grid{grid-template-columns:repeat(2,1fr);}
+  .why-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .gallery-grid{columns:2;}
+  .nav-links{display:none;}
+  .nav-links.open{display:flex; position:absolute; top:72px; left:0; right:0; background:#fff; padding:18px 28px; box-shadow:0 20px 40px rgba(0,0,0,0.08); border-bottom:1px solid var(--line); flex-direction:column; z-index:500;}
+  .nav-links.open a{padding:10px 0;}
+  .menu-toggle{display:flex; width:42px;height:42px; border-radius:100px; border:1px solid var(--line); align-items:center; justify-content:center; background:#fff;}
+  .stage{position:relative; top:0; min-height:400px;}
+  .stage-box{width:260px; height:340px;}
+}
+@media(max-width:640px){
+  section{padding:64px 0;}
+  .grid{grid-template-columns:1fr;}
+  .why-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .gallery-grid{columns:1;}
+  .admin-form-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="nav">
+    <a href="#home" class="logo"><span class="logo-mark"></span><span>Vitraro</span></a>
+    <nav class="nav-links">
+      <a href="#home" data-i18n="nav_home">Home</a>
+      <a href="#products" data-i18n="nav_products">Products</a>
+      <a href="#designer" data-i18n="nav_custom">Custom Print</a>
+      <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
+      <a href="#vases" data-i18n="nav_vases">Decorative Vases</a>
+      <a href="#rock" data-i18n="nav_rock">Greyweard Rock</a>
+      <a href="#support" data-i18n="nav_support">Support</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang-switch">
+        <button data-lang="en" class="active">EN</button>
+        <button data-lang="ka">ქარ</button>
+      </div>
+      <button class="icon-btn" id="basketBtn" aria-label="Basket">
+        🧺<span class="badge" id="basketCount">0</span>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MAIN SITE ============ -->
+<div id="site">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow" data-i18n="hero_eyebrow">Premium UV Glass Studio</span>
+      <h1 data-i18n="hero_title">Premium UV Printed Glass Decorations</h1>
+      <p class="lead" data-i18n="hero_sub">Transform your favorite images and designs into beautiful custom glass decorations using professional UV printing.</p>
+      <div class="hero-actions">
+        <a href="#products" class="btn btn-primary" data-i18n="hero_btn1">Browse Products</a>
+        <a href="#designer" class="btn btn-ghost" data-i18n="hero_btn2">Create Custom Print</a>
+      </div>
+    </div>
+    <div class="hero-visual glass-frame">
+      <img src="https://picsum.photos/seed/vitraro-hero/900/1125" alt="UV printed glass panel with mountain landscape above a sofa">
+      <div class="glass-caption" data-i18n="hero_caption">Mountain scene · UV printed on 100×150cm glass</div>
+    </div>
+  </div>
+</section>
+
+<div class="trust-strip">
+  <div class="container trust-row">
+    <div class="trust-item"><span class="dot"></span><span data-i18n="trust1">Professional UV printing</span></div>
+    <div class="trust-item"><span class="dot"></span><span data-i18n="trust2">Custom sizes, any image</span></div>
+    <div class="trust-item"><span class="dot"></span><span data-i18n="trust3">Premium tempered glass</span></div>
+    <div class="trust-item"><span class="dot"></span><span data-i18n="trust4">Tbilisi · nationwide delivery</span></div>
+  </div>
+</div>
+
+<!-- ============ FEATURED PRODUCTS ============ -->
+<section id="products">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="prod_eyebrow">Catalogue</span>
+      <h2 data-i18n="prod_title">Featured Products</h2>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="productGrid"></div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE US ============ -->
+<section style="background:var(--mist)">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="why_eyebrow">The Vitraro Standard</span>
+      <h2 data-i18n="why_title">Why Choose Us</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-icon">✺</div><h4 data-i18n="why1_t">Professional UV Printing</h4><p data-i18n="why1_d">Industrial UV printers apply true, fade-resistant colour directly onto glass.</p></div>
+      <div class="why-card"><div class="why-icon">⤢</div><h4 data-i18n="why2_t">Custom Sizes</h4><p data-i18n="why2_d">From 30×40cm accents to 100×150cm statement pieces, cut to your space.</p></div>
+      <div class="why-card"><div class="why-icon">◈</div><h4 data-i18n="why3_t">High-Quality Materials</h4><p data-i18n="why3_d">Tempered, polished-edge glass built for safety and a premium finish.</p></div>
+      <div class="why-card"><div class="why-icon">♡</div><h4 data-i18n="why4_t">Premium Service</h4><p data-i18n="why4_d">A real operator confirms every order, payment method and delivery by phone.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CUSTOM DESIGNER ============ -->
+<section class="designer" id="designer">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="des_eyebrow">Custom UV Print Designer</span>
+      <h2 data-i18n="des_title">Upload your image. See it on glass instantly.</h2>
+      <p data-i18n="des_sub">Upload your image and preview exactly how it will look printed on glass before ordering — change size, position and zoom in real time.</p>
+    </div>
+    <div class="designer-grid">
+      <div class="stage">
+        <div class="stage-wrap">
+          <div class="stage-box">
+            <div class="glass-panel" id="glassPanel">
+              <div class="ph-empty" id="phEmpty" data-i18n="des_empty">Your design preview will appear here</div>
+              <img id="previewImg" style="display:none;">
+              <div class="gloss"></div>
+              <div class="edge"></div>
+            </div>
+          </div>
+          <div class="dim-label" id="dimLabel">30 × 40 cm</div>
+        </div>
+      </div>
+
+      <div class="designer-panel">
+        <div class="field-group">
+          <label class="title" data-i18n="des_upload">1. Upload Image</label>
+          <div class="dropzone" id="dropzone">
+            <div class="dz-icon">↥</div>
+            <p data-i18n="des_dz1"><strong data-i18n="des_dz_strong">Click to upload</strong> or drag and drop</p>
+            <p style="margin-top:4px;color:var(--ink-soft);font-size:12px;" data-i18n="des_dz2">JPG, PNG or WebP</p>
+            <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" style="display:none;">
+          </div>
+          <div id="qualityBox" style="display:none;margin-top:12px;"></div>
+        </div>
+
+        <div class="field-group">
+          <label class="title" data-i18n="des_size">2. Glass Size</label>
+          <div class="size-grid" id="sizeGrid"></div>
+          <div class="custom-label" data-i18n="des_custom_label">Or type a custom size (cm)</div>
+          <div class="custom-dims">
+            <div class="dim-input"><input type="number" id="customW" placeholder="Width" min="15" max="150"><span>cm</span></div>
+            <div class="dim-input"><input type="number" id="customH" placeholder="Height" min="15" max="150"><span>cm</span></div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="title" data-i18n="des_edit">3. Adjust</label>
+          <div class="slider-row"><span data-i18n="des_zoom">Zoom</span><input type="range" id="zoomRange" min="100" max="220" value="100"></div>
+          <div class="slider-row"><span data-i18n="des_rotate">Rotate</span><input type="range" id="rotateRange" min="-15" max="15" value="0"></div>
+          <div class="tool-row">
+            <button class="btn btn-ghost btn-sm" id="fitBtn" data-i18n="des_fit">Fit Image</button>
+            <button class="btn btn-ghost btn-sm" id="fillBtn" data-i18n="des_fill">Fill Glass</button>
+            <button class="btn btn-ghost btn-sm" id="resetBtn" data-i18n="des_reset">Reset</button>
+          </div>
+        </div>
+
+        <div class="price-line">
+          <span data-i18n="des_price">Estimated Price</span>
+          <span class="amount" id="designPrice">₾0</span>
+        </div>
+        <button class="btn btn-green btn-block" id="addDesignBtn" style="margin-top:16px;" disabled data-i18n="des_add">Add to Basket</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VASES ============ -->
+<section id="vases">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="vase_eyebrow">Decorative Vase Collection</span>
+      <h2 data-i18n="vase_title">Vases for Every Interior</h2>
+    </div>
+    <div class="grid" id="vaseGrid"></div>
+  </div>
+</section>
+
+<!-- ============ GREYWEARD ROCK ============ -->
+<section id="rock" style="background:var(--mist)">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="rock_eyebrow">Greyweard Rock Collection</span>
+      <h2 data-i18n="rock_title">Natural Texture, Modern Space</h2>
+    </div>
+    <div class="grid" id="rockGrid"></div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="gal_eyebrow">Inspiration</span>
+      <h2 data-i18n="gal_title">Glass Decoration Gallery</h2>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- ============ SUPPORT ============ -->
+<section id="support" style="background:var(--mist)">
+  <div class="container support-grid">
+    <div>
+      <span class="eyebrow" data-i18n="faq_eyebrow">FAQ</span>
+      <h2 style="margin-bottom:28px;" data-i18n="faq_title">Frequently Asked Questions</h2>
+      <div id="faqList"></div>
+      <div class="hours-box">
+        <div><span data-i18n="hours_mf">Mon–Fri</span><span>10:00 – 19:00</span></div>
+        <div><span data-i18n="hours_sat">Saturday</span><span>11:00 – 17:00</span></div>
+        <div><span data-i18n="hours_sun">Sunday</span><span data-i18n="hours_closed">Closed</span></div>
+      </div>
+      <div class="channel-row">
+        <span class="channel-pill">📞 +995 579 76 92 92</span>
+        <span class="channel-pill">💬 WhatsApp</span>
+        <span class="channel-pill">✉️ Messenger</span>
+        <span class="channel-pill">● <span data-i18n="live_chat">Live Chat</span></span>
+      </div>
+    </div>
+    <div id="contact">
+      <span class="eyebrow" data-i18n="contact_eyebrow">Get in Touch</span>
+      <h2 style="margin-bottom:20px;" data-i18n="contact_title">Contact Us</h2>
+      <form class="contact-form" id="contactForm">
+        <input type="text" placeholder="Name" data-i18n-ph="ph_name" required>
+        <input type="text" placeholder="Phone" data-i18n-ph="ph_phone" required>
+        <textarea placeholder="Message" data-i18n-ph="ph_message" required></textarea>
+        <button class="btn btn-primary" type="submit" data-i18n="contact_send">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><span class="logo-mark"></span><span>Vitraro</span></div>
+        <p data-i18n="footer_about">Premium UV printed glass decorations, decorative vases and Greyweard Rock — crafted for modern interiors.</p>
+      </div>
+      <div>
+        <h5 data-i18n="footer_h_shop">Shop</h5>
+        <a href="#products" data-i18n="nav_products">Products</a>
+        <a href="#designer" data-i18n="nav_custom">Custom Print</a>
+        <a href="#vases" data-i18n="nav_vases">Decorative Vases</a>
+        <a href="#rock" data-i18n="nav_rock">Greyweard Rock</a>
+      </div>
+      <div>
+        <h5 data-i18n="footer_h_company">Company</h5>
+        <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
+        <a href="#support" data-i18n="nav_support">Support</a>
+        <a href="#" data-i18n="footer_privacy">Privacy Policy</a>
+        <a href="#" data-i18n="footer_terms">Terms</a>
+      </div>
+      <div>
+        <h5 data-i18n="footer_h_contact">Contact</h5>
+        <a href="tel:+995579769292">+995 579 76 92 92</a>
+        <a href="#support" data-i18n="nav_support">Support</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </div>
+      <div>
+        <h5 data-i18n="footer_h_social">Social</h5>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#" id="adminLink" style="opacity:.5;">Admin</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Vitraro. <span data-i18n="footer_rights">All rights reserved.</span></span>
+      <span data-i18n="footer_made">Tbilisi, Georgia</span>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /#site -->
+
+<!-- Floating call button -->
+<a href="tel:+995579769292" class="floating-call">📞 <span data-i18n="call_now">Call Now</span></a>
+
+<!-- Basket overlay + drawer -->
+<div class="overlay" id="overlay"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3 data-i18n="basket_title">Your Basket</h3>
+    <button class="close-x" id="closeDrawer">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot">
+    <div class="price-line" style="border:none;padding:0 0 16px;">
+      <span data-i18n="basket_total">Total</span>
+      <span class="amount" id="basketTotal">₾0</span>
+    </div>
+    <button class="btn btn-green btn-block" id="checkoutBtn" data-i18n="basket_checkout">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- Checkout modal -->
+<div class="modal-overlay" id="checkoutOverlay">
+  <div class="modal">
+    <div id="checkoutFormWrap">
+      <h3 data-i18n="co_title">Complete Your Order</h3>
+      <p class="sub" data-i18n="co_sub">No online payment required. Our operator will call to confirm.</p>
+      <div class="form-row"><label data-i18n="co_name">Full Name</label><input id="coName" required></div>
+      <div class="form-row"><label data-i18n="co_phone">Phone Number</label><input id="coPhone" required></div>
+      <div class="form-row"><label data-i18n="co_address">Delivery Address</label><input id="coAddress" required></div>
+      <div class="form-row"><label data-i18n="co_notes">Notes (optional)</label><textarea id="coNotes" rows="3"></textarea></div>
+      <button class="btn btn-green btn-block" id="submitOrderBtn" data-i18n="co_submit">Submit Order</button>
+    </div>
+    <div id="checkoutConfirm" style="display:none;">
+      <div class="confirm-box">
+        <div class="tick">✓</div>
+        <h3 data-i18n="co_thanks_title">Thank you!</h3>
+        <p data-i18n="co_thanks_body">Your order has been received. Our operator will contact you shortly to confirm your order, payment method, and delivery details.</p>
+        <button class="btn btn-primary" id="closeConfirmBtn" style="margin-top:22px;" data-i18n="co_close">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADMIN (prototype) ============ -->
+<div id="admin">
+  <div class="admin-shell">
+    <div class="admin-topbar">
+      <div class="logo" style="color:#fff;"><span class="logo-mark"></span><span>Vitraro Admin</span></div>
+      <div style="display:flex;gap:12px;">
+        <a href="#" id="backToSite" style="color:#cfd8e0;font-size:13px;font-weight:700;align-self:center;">← Back to site</a>
+        <button class="btn btn-ghost btn-sm" style="color:#fff;border-color:rgba(255,255,255,0.3);" id="adminLogout">Log out</button>
+      </div>
+    </div>
+
+    <div id="adminLogin" class="admin-wrap">
+      <div class="login-box">
+        <h3 style="margin-bottom:8px;">Admin Login</h3>
+        <p style="margin-bottom:20px;font-size:13px;">Prototype login only — not a secure production system.</p>
+        <div class="form-row"><label>Username</label><input id="adminUser" value="admin"></div>
+        <div class="form-row"><label>Password</label><input id="adminPass" type="password" placeholder="admin123"></div>
+        <button class="btn btn-primary btn-block" id="adminLoginBtn">Log In</button>
+        <p style="margin-top:14px;font-size:12px;">Demo password: <strong>admin123</strong></p>
+      </div>
+    </div>
+
+    <div id="adminPanel" class="admin-wrap" style="display:none;">
+      <div class="admin-card">
+        <h3 style="margin-bottom:16px;">Orders</h3>
+        <table class="admin-table">
+          <thead><tr><th>#</th><th>Customer</th><th>Phone</th><th>Items</th><th>Total</th><th>Status</th></tr></thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
+        <p id="noOrders" style="margin-top:14px;font-size:13px;">No orders yet.</p>
+      </div>
+
+      <div class="admin-card">
+        <h3 style="margin-bottom:16px;">Add Product</h3>
+        <div class="admin-form-grid">
+          <div class="form-row"><label>Name (EN)</label><input id="apName"></div>
+          <div class="form-row"><label>Name (KA)</label><input id="apNameKa"></div>
+          <div class="form-row"><label>Category</label>
+            <select id="apCat" class="status-select" style="width:100%;padding:12px;">
+              <option value="glass">UV Printed Glass</option>
+              <option value="vase">Decorative Vase</option>
+              <option value="rock">Greyweard Rock</option>
+            </select>
+          </div>
+          <div class="form-row"><label>Price (₾)</label><input id="apPrice" type="number"></div>
+          <div class="form-row" style="grid-column:1/-1;"><label>Image URL</label><input id="apImg" placeholder="https://..."></div>
+          <div class="form-row" style="grid-column:1/-1;"><label>Description (EN)</label><input id="apDesc"></div>
+        </div>
+        <button class="btn btn-green" id="apAddBtn">Add Product</button>
+      </div>
+
+      <div class="admin-card">
+        <h3 style="margin-bottom:16px;">Manage Products</h3>
+        <table class="admin-table">
+          <thead><tr><th>Product</th><th>Category</th><th>Price</th><th></th></tr></thead>
+          <tbody id="manageBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================
+   DATA
+===================================================== */
+const dict = {
+en:{
+  nav_home:"Home",nav_products:"Products",nav_custom:"Custom Print",nav_gallery:"Gallery",nav_vases:"Decorative Vases",nav_rock:"Greyweard Rock",nav_support:"Support",nav_contact:"Contact",
+  hero_eyebrow:"Premium UV Glass Studio", hero_title:"Premium UV Printed Glass Decorations",
+  hero_sub:"Transform your favorite images and designs into beautiful custom glass decorations using professional UV printing.",
+  hero_btn1:"Browse Products", hero_btn2:"Create Custom Print", hero_caption:"Mountain scene · UV printed on 100×150cm glass",
+  trust1:"Professional UV printing", trust2:"Custom sizes, any image", trust3:"Premium tempered glass", trust4:"Tbilisi · nationwide delivery",
+  prod_eyebrow:"Catalogue", prod_title:"Featured Products",
+  tab_all:"All", tab_glass:"UV Printed Glass", tab_vase:"Decorative Vases", tab_rock:"Greyweard Rock",
+  add_basket:"Add to Basket", view_details:"View",
+  why_eyebrow:"The Vitraro Standard", why_title:"Why Choose Us",
+  why1_t:"Professional UV Printing", why1_d:"Industrial UV printers apply true, fade-resistant colour directly onto glass.",
+  why2_t:"Custom Sizes", why2_d:"From 30×40cm accents to 100×150cm statement pieces, cut to your space.",
+  why3_t:"High-Quality Materials", why3_d:"Tempered, polished-edge glass built for safety and a premium finish.",
+  why4_t:"Premium Service", why4_d:"A real operator confirms every order, payment method and delivery by phone.",
+  des_eyebrow:"Custom UV Print Designer", des_title:"Upload your image. See it on glass instantly.",
+  des_sub:"Upload your image and preview exactly how it will look printed on glass before ordering — change size, position and zoom in real time.",
+  des_empty:"Your design preview will appear here",
+  des_upload:"1. Upload Image", des_dz_strong:"Click to upload", des_dz1:"Click to upload or drag and drop", des_dz2:"JPG, PNG or WebP",
+  des_size:"2. Glass Size", des_edit:"3. Adjust", des_zoom:"Zoom", des_rotate:"Rotate",
+  des_fit:"Fit Image", des_fill:"Fill Glass", des_reset:"Reset", des_price:"Estimated Price", des_add:"Add to Basket",
+  q_excellent:"Perfect quality for printing", q_good:"Good quality", q_warn:"Image resolution may be low for this size",
+  vase_eyebrow:"Decorative Vase Collection", vase_title:"Vases for Every Interior",
+  rock_eyebrow:"Greyweard Rock Collection", rock_title:"Natural Texture, Modern Space",
+  gal_eyebrow:"Inspiration", gal_title:"Glass Decoration Gallery",
+  faq_eyebrow:"FAQ", faq_title:"Frequently Asked Questions",
+  hours_mf:"Mon–Fri", hours_sat:"Saturday", hours_sun:"Sunday", hours_closed:"Closed", live_chat:"Live Chat",
+  contact_eyebrow:"Get in Touch", contact_title:"Contact Us", contact_send:"Send Message",
+  ph_name:"Name", ph_phone:"Phone", ph_message:"Message",
+  footer_about:"Premium UV printed glass decorations, decorative vases and Greyweard Rock — crafted for modern interiors.",
+  footer_h_shop:"Shop", footer_h_company:"Company", footer_h_contact:"Contact", footer_h_social:"Social",
+  footer_privacy:"Privacy Policy", footer_terms:"Terms", footer_rights:"All rights reserved.", footer_made:"Tbilisi, Georgia",
+  call_now:"Call Now",
+  basket_title:"Your Basket", basket_total:"Total", basket_checkout:"Proceed to Checkout", basket_empty:"Your basket is empty.",
+  co_title:"Complete Your Order", co_sub:"No online payment required. Our operator will call to confirm.",
+  co_name:"Full Name", co_phone:"Phone Number", co_address:"Delivery Address", co_notes:"Notes (optional)", co_submit:"Submit Order",
+  co_thanks_title:"Thank you!", co_thanks_body:"Your order has been received. Our operator will contact you shortly to confirm your order, payment method, and delivery details.", co_close:"Close",
+  remove:"Remove"
+},
+ka:{
+  nav_home:"მთავარი",nav_products:"პროდუქტები",nav_custom:"ინდივიდუალური ბეჭდვა",nav_gallery:"გალერეა",nav_vases:"დეკორატიული ვაზები",nav_rock:"Greyweard Rock",nav_support:"მხარდაჭერა",nav_contact:"კონტაქტი",
+  hero_eyebrow:"პრემიუმ UV მინის სტუდია", hero_title:"პრემიუმ UV ბეჭდვის მინის დეკორაციები",
+  hero_sub:"აქციეთ თქვენი საყვარელი სურათები და დიზაინები ლამაზ, ინდივიდუალურ მინის დეკორაციად პროფესიონალური UV ბეჭდვის ტექნოლოგიით.",
+  hero_btn1:"პროდუქტების ნახვა", hero_btn2:"შექმენით ინდივიდუალური ბეჭდვა", hero_caption:"მთის პეიზაჟი · UV ბეჭდვა 100×150სმ მინაზე",
+  trust1:"პროფესიონალური UV ბეჭდვა", trust2:"ინდივიდუალური ზომები, ნებისმიერი სურათი", trust3:"პრემიუმ კალენირებული მინა", trust4:"თბილისი · მიწოდება მთელი ქვეყნის მასშტაბით",
+  prod_eyebrow:"კატალოგი", prod_title:"გამორჩეული პროდუქტები",
+  tab_all:"ყველა", tab_glass:"UV ბეჭდვის მინა", tab_vase:"დეკორატიული ვაზები", tab_rock:"Greyweard Rock",
+  add_basket:"კალათაში დამატება", view_details:"ნახვა",
+  why_eyebrow:"Vitraro-ს სტანდარტი", why_title:"რატომ ჩვენ",
+  why1_t:"პროფესიონალური UV ბეჭდვა", why1_d:"სამრეწველო UV პრინტერები ღებულობს ნამდვილ, გამძლე ფერს პირდაპირ მინაზე.",
+  why2_t:"ინდივიდუალური ზომები", why2_d:"30×40სმ აქცენტებიდან 100×150სმ დიდ ნამუშევრებამდე, თქვენი სივრცისთვის.",
+  why3_t:"მაღალი ხარისხის მასალა", why3_d:"კალენირებული, გაპრიალებული კიდეების მინა, უსაფრთხო და პრემიუმ ხარისხის.",
+  why4_t:"პრემიუმ სერვისი", why4_d:"ნამდვილი ოპერატორი ადასტურებს ყოველ შეკვეთას, გადახდის მეთოდსა და მიწოდებას ტელეფონით.",
+  des_eyebrow:"ინდივიდუალური UV ბეჭდვის დიზაინერი", des_title:"ატვირთეთ სურათი. ნახეთ მინაზე მყისიერად.",
+  des_sub:"ატვირთეთ სურათი და ნახეთ ზუსტად როგორ გამოჩნდება ის მინაზე დაბეჭდილი — შეცვალეთ ზომა, პოზიცია და მასშტაბი რეალურ დროში.",
+  des_empty:"თქვენი დიზაინის გადახედვა გამოჩნდება აქ",
+  des_upload:"1. ატვირთეთ სურათი", des_dz_strong:"დააჭირეთ ატვირთვისთვის", des_dz1:"დააჭირეთ ატვირთვისთვის ან გადმოათრიეთ", des_dz2:"JPG, PNG ან WebP",
+  des_size:"2. მინის ზომა", des_edit:"3. რედაქტირება", des_zoom:"მასშტაბი", des_rotate:"შემობრუნება",
+  des_fit:"სურათის მორგება", des_fill:"მინის შევსება", des_reset:"გადატვირთვა", des_price:"სავარაუდო ფასი", des_add:"კალათაში დამატება",
+  q_excellent:"სრულყოფილი ხარისხი ბეჭდვისთვის", q_good:"კარგი ხარისხი", q_warn:"სურათის გარჩევადობა შესაძლოა დაბალი იყოს ამ ზომისთვის",
+  vase_eyebrow:"დეკორატიული ვაზების კოლექცია", vase_title:"ვაზები ნებისმიერი ინტერიერისთვის",
+  rock_eyebrow:"Greyweard Rock კოლექცია", rock_title:"ბუნებრივი ტექსტურა, თანამედროვე სივრცე",
+  gal_eyebrow:"ინსპირაცია", gal_title:"მინის დეკორაციების გალერეა",
+  faq_eyebrow:"ხშირად დასმული კითხვები", faq_title:"ხშირად დასმული კითხვები",
+  hours_mf:"ორშ–პარ", hours_sat:"შაბათი", hours_sun:"კვირა", hours_closed:"დახურულია", live_chat:"ლაივ ჩატი",
+  contact_eyebrow:"დაგვიკავშირდით", contact_title:"კონტაქტი", contact_send:"შეტყობინების გაგზავნა",
+  ph_name:"სახელი", ph_phone:"ტელეფონი", ph_message:"შეტყობინება",
+  footer_about:"პრემიუმ UV ბეჭდვის მინის დეკორაციები, დეკორატიული ვაზები და Greyweard Rock — თანამედროვე ინტერიერისთვის.",
+  footer_h_shop:"მაღაზია", footer_h_company:"კომპანია", footer_h_contact:"კონტაქტი", footer_h_social:"სოციალური",
+  footer_privacy:"კონფიდენციალურობა", footer_terms:"წესები", footer_rights:"ყველა უფლება დაცულია.", footer_made:"თბილისი, საქართველო",
+  call_now:"დარეკვა",
+  basket_title:"თქვენი კალათა", basket_total:"ჯამი", basket_checkout:"შეკვეთის გაფორმება", basket_empty:"თქვენი კალათა ცარიელია.",
+  co_title:"შეკვეთის დასრულება", co_sub:"ონლაინ გადახდა არ არის საჭირო. ჩვენი ოპერატორი დაგირეკავთ დასადასტურებლად.",
+  co_name:"სრული სახელი", co_phone:"ტელეფონის ნომერი", co_address:"მიწოდების მისამართი", co_notes:"შენიშვნა (არასავალდებულო)", co_submit:"შეკვეთის გაგზავნა",
+  co_thanks_title:"გმადლობთ!", co_thanks_body:"თქვენი შეკვეთა მიღებულია. ჩვენი ოპერატორი მალე დაგიკავშირდებათ შეკვეთის, გადახდის მეთოდისა და მიწოდების დასადასტურებლად.", co_close:"დახურვა",
+  remove:"წაშლა"
+}
+};
+
+let lang = "en";
+
+// product image bank (placeholder photography styled as glass in CSS)
+const IMG = {
+  mountain:"https://picsum.photos/seed/vitraro-mountain/800/600",
+  forest:"https://picsum.photos/seed/vitraro-forest/800/600",
+  waterfall:"https://picsum.photos/seed/vitraro-waterfall/800/600",
+  ocean:"https://picsum.photos/seed/vitraro-ocean/800/600",
+  flower:"https://picsum.photos/seed/vitraro-flower/800/600",
+  abstract:"https://picsum.photos/seed/vitraro-abstract/800/600",
+  kitchen:"https://picsum.photos/seed/vitraro-kitchen/800/600",
+  living:"https://picsum.photos/seed/vitraro-living/800/600",
+  office:"https://picsum.photos/seed/vitraro-office/800/600",
+  memorial:"https://picsum.photos/seed/vitraro-memorial/800/600",
+  modernart:"https://picsum.photos/seed/vitraro-modernart/800/600",
+  vase1:"https://picsum.photos/seed/vitraro-vase1/800/600",
+  vase2:"https://picsum.photos/seed/vitraro-vase2/800/600",
+  vase3:"https://picsum.photos/seed/vitraro-vase3/800/600",
+  vase4:"https://picsum.photos/seed/vitraro-vase4/800/600",
+  rock1:"https://picsum.photos/seed/vitraro-rock1/800/600",
+  rock2:"https://picsum.photos/seed/vitraro-rock2/800/600",
+  rock3:"https://picsum.photos/seed/vitraro-rock3/800/600"
+};
+
+const products = [
+  {id:"g1",cat:"glass",img:IMG.mountain,price:299,name:{en:"Mountain Vista Glass",ka:"მთის პეიზაჟის მინა"},desc:{en:"Alpine ridgeline UV printed on tempered glass. 50×70cm.",ka:"ალპური ქედი UV ბეჭდვით კალენირებულ მინაზე. 50×70სმ."}},
+  {id:"g2",cat:"glass",img:IMG.flower,price:249,name:{en:"Flower Bloom Glass",ka:"ყვავილის მინა"},desc:{en:"Soft floral artwork, ideal for kitchens and dining rooms. 40×60cm.",ka:"ნაზი ყვავილოვანი ნამუშევარი სამზარეულოსა და სასადილოსთვის. 40×60სმ."}},
+  {id:"g3",cat:"glass",img:IMG.forest,price:299,name:{en:"Forest Wall Glass",ka:"ტყის კედლის მინა"},desc:{en:"Deep forest scene for a calm, natural living space. 50×70cm.",ka:"ღრმა ტყის სცენა მშვიდი, ბუნებრივი სივრცისთვის. 50×70სმ."}},
+  {id:"g4",cat:"glass",img:IMG.waterfall,price:379,name:{en:"Waterfall Panel",ka:"ჩანჩქერის პანელი"},desc:{en:"Cascading falls printed edge-to-edge on glass. 60×90cm.",ka:"ჩანჩქერი დაბეჭდილი მინაზე კიდიდან კიდემდე. 60×90სმ."}},
+  {id:"g5",cat:"glass",img:IMG.ocean,price:379,name:{en:"Ocean Horizon Glass",ka:"ოკეანის ჰორიზონტის მინა"},desc:{en:"Wide ocean view for offices and hotel lobbies. 60×90cm.",ka:"ოკეანის ხედი ოფისებისა და სასტუმროს ჰოლებისთვის. 60×90სმ."}},
+  {id:"g6",cat:"glass",img:IMG.abstract,price:249,name:{en:"Abstract Modern Glass",ka:"აბსტრაქტული თანამედროვე მინა"},desc:{en:"Contemporary abstract pattern for statement walls. 40×60cm.",ka:"თანამედროვე აბსტრაქტული ორნამენტი აქცენტური კედლისთვის. 40×60სმ."}},
+  {id:"g7",cat:"glass",img:IMG.kitchen,price:175,name:{en:"Kitchen Glass Decoration",ka:"სამზარეულოს მინის დეკორაცია"},desc:{en:"Splash-resistant printed glass sized for kitchen walls. 30×40cm.",ka:"წყალგაუმტარი ბეჭდვითი მინა სამზარეულოს კედლისთვის. 30×40სმ."}},
+  {id:"g8",cat:"glass",img:IMG.office,price:299,name:{en:"Office Glass Decoration",ka:"საოფისე მინის დეკორაცია"},desc:{en:"Polished glass artwork for reception and meeting rooms. 50×70cm.",ka:"გაპრიალებული მინის ნამუშევარი მისაღებისა და შეხვედრების ოთახისთვის. 50×70სმ."}},
+  {id:"g9",cat:"glass",img:IMG.modernart,price:249,name:{en:"Modern Art Glass",ka:"თანამედროვე ხელოვნების მინა"},desc:{en:"Gallery-style modern art printed on glass. 40×60cm.",ka:"გალერეის სტილის თანამედროვე ხელოვნება მინაზე. 40×60სმ."}},
+  {id:"v1",cat:"vase",img:IMG.vase1,price:119,name:{en:"Modern Ceramic Vase",ka:"თანამედროვე კერამიკული ვაზა"},desc:{en:"Matte ceramic vase with a sculptural silhouette.",ka:"მქრქალი კერამიკული ვაზა სკულპტურული ფორმით."}},
+  {id:"v2",cat:"vase",img:IMG.vase2,price:169,name:{en:"Luxury Glass Vase",ka:"ლუქს მინის ვაზა"},desc:{en:"Hand-finished glass vase with a soft amber tone.",ka:"ხელით დამუშავებული მინის ვაზა ნაზი ქარვისფერი ტონით."}},
+  {id:"v3",cat:"vase",img:IMG.vase3,price:89,name:{en:"Home Decoration Vase",ka:"საყოფაცხოვრებო დეკორატიული ვაზა"},desc:{en:"Everyday elegant vase for shelves and side tables.",ka:"ყოველდღიური ელეგანტური ვაზა თაროებისა და მაგიდებისთვის."}},
+  {id:"v4",cat:"vase",img:IMG.vase4,price:139,name:{en:"Interior Design Vase",ka:"საინტერიერო დიზაინის ვაზა"},desc:{en:"Designer-grade vase in a warm neutral finish.",ka:"დიზაინერული ვაზა თბილი ნეიტრალური ფერით."}},
+  {id:"r1",cat:"rock",img:IMG.rock1,price:79,name:{en:"Decorative Greyweard Rock",ka:"დეკორატიული Greyweard Rock"},desc:{en:"Natural textured rock accent for shelves and consoles.",ka:"ბუნებრივი ტექსტურის ქვის აქცენტი თაროებისა და კონსოლისთვის."}},
+  {id:"r2",cat:"rock",img:IMG.rock2,price:109,name:{en:"Interior Rock Decoration",ka:"საინტერიერო ქვის დეკორაცია"},desc:{en:"Statement rock piece for modern interior corners.",ka:"გამორჩეული ქვის ნაწილი თანამედროვე ინტერიერის კუთხეებისთვის."}},
+  {id:"r3",cat:"rock",img:IMG.rock3,price:89,name:{en:"Garden Rock Decoration",ka:"ბაღის ქვის დეკორაცია"},desc:{en:"Weather-resistant rock decoration for gardens and patios.",ka:"ამინდგამძლე ქვის დეკორაცია ბაღისა და ტერასისთვის."}}
+];
+
+const galleryImgs = [IMG.mountain, IMG.flower, IMG.forest, IMG.waterfall, IMG.ocean, IMG.abstract, IMG.kitchen, IMG.living, IMG.office];
+
+const faqData = [
+  {q:{en:"How long does UV printing take?",ka:"რამდენ ხანს გრძელდება UV ბეჭდვა?"},a:{en:"Standard orders are printed and ready within 3–5 business days.",ka:"სტანდარტული შეკვეთები იბეჭდება და მზად არის 3–5 სამუშაო დღეში."}},
+  {q:{en:"Can I use a family or wedding photo?",ka:"შემიძლია ოჯახის ან ქორწილის ფოტოს გამოყენება?"},a:{en:"Yes — any personal photo can be printed, including portraits and memorial images.",ka:"დიახ — ნებისმიერი პირადი ფოტო შეიძლება დაიბეჭდოს, პორტრეტების და ხსოვნის ფოტოების ჩათვლით."}},
+  {q:{en:"How is the order confirmed and paid?",ka:"როგორ დასტურდება და იხდის შეკვეთა?"},a:{en:"There is no online payment. After you submit your order, our operator calls to confirm details, payment method and delivery.",ka:"ონლაინ გადახდა არ არის. შეკვეთის გაგზავნის შემდეგ ჩვენი ოპერატორი დაგირეკავთ დეტალების, გადახდის მეთოდისა და მიწოდების დასადასტურებლად."}},
+  {q:{en:"Do you deliver outside Tbilisi?",ka:"აწვდით თბილისის ფარგლებს გარეთ?"},a:{en:"Yes, we deliver nationwide across Georgia.",ka:"დიახ, ჩვენ ვაწვდით მთელი საქართველოს მასშტაბით."}}
+];
+
+/* =====================================================
+   STATE
+===================================================== */
+let basket = [];
+let orders = [];
+let adminIn = false;
+let activeTab = "all";
+
+const sizes = [
+  {w:30,h:40},{w:40,h:60},{w:50,h:70},{w:60,h:90},{w:80,h:120},{w:100,h:150}
+];
+let design = {
+  sizeIndex:0, customW:null, customH:null, zoom:100, rotate:0, fileURL:null, fileW:0, fileH:0, fit:"cover"
+};
+const PRICE_PER_CM = 2.5; // ₾ per cm (width + height combined)
+
+/* =====================================================
+   RENDER: language
+===================================================== */
+function applyLang(){
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const k = el.getAttribute("data-i18n");
+    if(dict[lang][k]) el.textContent = dict[lang][k];
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{
+    const k = el.getAttribute("data-i18n-ph");
+    if(dict[lang][k]) el.setAttribute("placeholder", dict[lang][k]);
+  });
+  document.documentElement.lang = lang;
+  renderTabs(); renderProducts(); renderVases(); renderRock(); renderFAQ(); renderDrawer(); renderSizeGrid(); updateDesignerTexts();
+  if(design.fileURL) updateQuality();
+}
+document.querySelectorAll(".lang-switch button").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    lang = btn.getAttribute("data-lang");
+    document.querySelectorAll(".lang-switch button").forEach(b=>b.classList.toggle("active", b===btn));
+    applyLang();
+  });
+});
+
+/* =====================================================
+   RENDER: products / tabs
+===================================================== */
+function renderTabs(){
+  const tabs = [["all","tab_all"],["glass","tab_glass"],["vase","tab_vase"],["rock","tab_rock"]];
+  const wrap = document.getElementById("tabs");
+  wrap.innerHTML = "";
+  tabs.forEach(([key,label])=>{
+    const b = document.createElement("button");
+    b.className = "tab" + (activeTab===key?" active":"");
+    b.textContent = dict[lang][label];
+    b.onclick = ()=>{ activeTab = key; renderTabs(); renderProducts(); };
+    wrap.appendChild(b);
+  });
+}
+function productCard(p){
+  const catLabel = p.cat==="glass"?dict[lang].tab_glass : p.cat==="vase"?dict[lang].tab_vase : dict[lang].tab_rock;
+  return `
+  <div class="card">
+    <div class="card-media glass-frame"><img src="${p.img}" alt="${p.name[lang]}"></div>
+    <div class="card-body">
+      <span class="card-cat">${catLabel}</span>
+      <h3>${p.name[lang]}</h3>
+      <p>${p.desc[lang]}</p>
+      <div class="card-foot">
+        <span class="price">₾${p.price.toLocaleString()}</span>
+        <div class="card-cta">
+          <button class="btn btn-green btn-sm" onclick="addToBasket('${p.id}')">${dict[lang].add_basket}</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function renderProducts(){
+  const list = products.filter(p=> activeTab==="all" || p.cat===activeTab);
+  document.getElementById("productGrid").innerHTML = list.map(productCard).join("");
+}
+function renderVases(){
+  document.getElementById("vaseGrid").innerHTML = products.filter(p=>p.cat==="vase").map(productCard).join("");
+}
+function renderRock(){
+  document.getElementById("rockGrid").innerHTML = products.filter(p=>p.cat==="rock").map(productCard).join("");
+}
+function renderGallery(){
+  document.getElementById("galleryGrid").innerHTML = galleryImgs.map(src=>`
+    <div class="glass-frame" style="aspect-ratio:${(Math.random()>0.5?'4/5':'1/1')};">
+      <img src="${src}" alt="UV printed glass decoration in a modern interior">
+    </div>`).join("");
+}
+renderGallery();
+
+/* =====================================================
+   RENDER: FAQ
+===================================================== */
+function renderFAQ(){
+  document.getElementById("faqList").innerHTML = faqData.map((f,i)=>`
+    <div class="faq-item" data-i="${i}">
+      <div class="faq-q">${f.q[lang]}<span class="chev">⌄</span></div>
+      <div class="faq-a"><p>${f.a[lang]}</p></div>
+    </div>`).join("");
+  document.querySelectorAll(".faq-item").forEach(item=>{
+    item.querySelector(".faq-q").onclick = ()=> item.classList.toggle("open");
+  });
+}
+
+/* =====================================================
+   CUSTOM DESIGNER
+===================================================== */
+function currentSize(){
+  const preset = sizes[design.sizeIndex];
+  return { w: design.customW || preset.w, h: design.customH || preset.h };
+}
+function renderSizeGrid(){
+  const grid = document.getElementById("sizeGrid");
+  grid.innerHTML = sizes.map((s,i)=>`<div class="size-chip ${(!design.customW && !design.customH && i===design.sizeIndex)?'active':''}" data-i="${i}">${s.w}×${s.h}cm</div>`).join("");
+  grid.querySelectorAll(".size-chip").forEach(chip=>{
+    chip.onclick = ()=>{
+      design.sizeIndex = parseInt(chip.getAttribute("data-i"));
+      design.customW = null; design.customH = null;
+      document.getElementById("customW").value=""; document.getElementById("customH").value="";
+      updateStage();
+    };
+  });
+}
+function clampDim(v){
+  if(!v || isNaN(v)) return null;
+  return Math.min(150, Math.max(15, v));
+}
+document.getElementById("customW").addEventListener("input", e=>{
+  design.customW = clampDim(parseFloat(e.target.value)); updateStage(); renderSizeGrid();
+});
+document.getElementById("customH").addEventListener("input", e=>{
+  design.customH = clampDim(parseFloat(e.target.value)); updateStage(); renderSizeGrid();
+});
+
+const dropzone = document.getElementById("dropzone");
+const fileInput = document.getElementById("fileInput");
+dropzone.addEventListener("click", ()=>fileInput.click());
+["dragenter","dragover"].forEach(evt=>dropzone.addEventListener(evt, e=>{e.preventDefault(); dropzone.classList.add("drag");}));
+["dragleave","drop"].forEach(evt=>dropzone.addEventListener(evt, e=>{e.preventDefault(); dropzone.classList.remove("drag");}));
+dropzone.addEventListener("drop", e=>{
+  const f = e.dataTransfer.files[0];
+  if(f) handleFile(f);
+});
+fileInput.addEventListener("change", e=>{
+  const f = e.target.files[0];
+  if(f) handleFile(f);
+});
+
+function handleFile(file){
+  if(!file.type.match(/image\/(jpeg|png|webp)/)) return;
+  const reader = new FileReader();
+  reader.onload = ev=>{
+    const img = new Image();
+    img.onload = ()=>{
+      design.fileURL = ev.target.result;
+      design.fileW = img.naturalWidth; design.fileH = img.naturalHeight;
+      design.zoom = 100; design.rotate = 0;
+      document.getElementById("zoomRange").value = 100;
+      document.getElementById("rotateRange").value = 0;
+      document.getElementById("phEmpty").style.display = "none";
+      const pImg = document.getElementById("previewImg");
+      pImg.src = design.fileURL; pImg.style.display = "block";
+      document.getElementById("addDesignBtn").disabled = false;
+      updateStage(); updateQuality();
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function updateQuality(){
+  const box = document.getElementById("qualityBox");
+  if(!design.fileURL){ box.style.display="none"; return; }
+  const {w,h} = currentSize();
+  const neededPxW = w * 15, neededPxH = h * 15; // ~38dpi/cm approximation for demo
+  const ratio = Math.min(design.fileW/neededPxW, design.fileH/neededPxH);
+  box.style.display = "flex";
+  if(ratio >= 1){ box.className="quality-box quality-good"; box.textContent = "✓ " + dict[lang].q_excellent; }
+  else if(ratio >= 0.6){ box.className="quality-box quality-ok"; box.textContent = "● " + dict[lang].q_good; }
+  else { box.className="quality-box quality-warn"; box.textContent = "⚠ " + dict[lang].q_warn; }
+}
+
+function pxPerCm(){
+  const box = document.querySelector(".stage-box");
+  const maxW = 100, maxH = 150; // largest preset size, cm — used as the reference for scale
+  return Math.min(box.clientWidth/maxW, box.clientHeight/maxH);
+}
+function updateStage(){
+  const {w,h} = currentSize();
+  document.getElementById("dimLabel").textContent = `${w} × ${h} cm`;
+  const scale = pxPerCm();
+  const panel = document.getElementById("glassPanel");
+  panel.style.width = Math.round(w*scale)+"px";
+  panel.style.height = Math.round(h*scale)+"px";
+  const img = document.getElementById("previewImg");
+  img.style.transform = `scale(${design.zoom/100}) rotate(${design.rotate}deg)`;
+  img.style.objectFit = design.fit;
+  calcPrice();
+  updateQuality();
+}
+document.getElementById("zoomRange").addEventListener("input", e=>{ design.zoom = parseFloat(e.target.value); updateStage(); });
+document.getElementById("rotateRange").addEventListener("input", e=>{ design.rotate = parseFloat(e.target.value); updateStage(); });
+document.getElementById("fitBtn").addEventListener("click", ()=>{ design.fit="contain"; updateStage(); });
+document.getElementById("fillBtn").addEventListener("click", ()=>{ design.fit="cover"; updateStage(); });
+document.getElementById("resetBtn").addEventListener("click", ()=>{
+  design.zoom=100; design.rotate=0; design.fit="cover";
+  document.getElementById("zoomRange").value=100; document.getElementById("rotateRange").value=0;
+  updateStage();
+});
+function calcPrice(){
+  const {w,h} = currentSize();
+  const price = Math.round((w + h) * PRICE_PER_CM);
+  document.getElementById("designPrice").textContent = "₾" + price.toLocaleString();
+  return price;
+}
+function updateDesignerTexts(){
+  document.getElementById("phEmpty").textContent = dict[lang].des_empty;
+}
+document.getElementById("addDesignBtn").addEventListener("click", ()=>{
+  const {w,h} = currentSize();
+  const price = calcPrice();
+  basket.push({
+    id: "custom-"+Date.now(), custom:true, img: design.fileURL, price:price, qty:1,
+    name:{en:`Custom UV Glass (${w}×${h}cm)`, ka:`ინდივიდუალური UV მინა (${w}×${h}სმ)`},
+    meta:`${w}×${h}cm`
+  });
+  renderDrawer(); openDrawer();
+});
+updateStage();
+window.addEventListener("resize", updateStage);
+
+/* =====================================================
+   BASKET
+===================================================== */
+function addToBasket(id){
+  const existing = basket.find(b=>b.id===id);
+  if(existing){ existing.qty++; }
+  else{
+    const p = products.find(pr=>pr.id===id);
+    basket.push({id:p.id, img:p.img, price:p.price, qty:1, name:p.name, cat:p.cat});
+  }
+  renderDrawer(); openDrawer();
+}
+function changeQty(id, delta){
+  const item = basket.find(b=>b.id===id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty<=0) basket = basket.filter(b=>b.id!==id);
+  renderDrawer();
+}
+function removeItem(id){
+  basket = basket.filter(b=>b.id!==id);
+  renderDrawer();
+}
+function catLabel(cat){
+  return cat==="glass" ? dict[lang].tab_glass : cat==="vase" ? dict[lang].tab_vase : cat==="rock" ? dict[lang].tab_rock : "";
+}
+function renderDrawer(){
+  document.getElementById("basketCount").textContent = basket.reduce((a,b)=>a+b.qty,0);
+  const body = document.getElementById("drawerBody");
+  if(basket.length===0){
+    body.innerHTML = `<div class="empty-basket">${dict[lang].basket_empty}</div>`;
+  } else {
+    body.innerHTML = basket.map(item=>`
+      <div class="basket-item">
+        <img src="${item.img || 'https://picsum.photos/seed/vitraro-mountain/200/200'}" alt="">
+        <div class="bi-info">
+          <h4>${item.name[lang]}</h4>
+          <div class="meta">${item.custom ? (item.meta||"") : catLabel(item.cat)} · ₾${item.price.toLocaleString()}</div>
+          <div class="qty-row">
+            <button onclick="changeQty('${item.id}',-1)">−</button>
+            <span>${item.qty}</span>
+            <button onclick="changeQty('${item.id}',1)">+</button>
+            <span class="remove-link" onclick="removeItem('${item.id}')">${dict[lang].remove}</span>
+          </div>
+        </div>
+      </div>`).join("");
+  }
+  const total = basket.reduce((a,b)=>a+b.price*b.qty,0);
+  document.getElementById("basketTotal").textContent = "₾"+total.toLocaleString();
+  document.getElementById("checkoutBtn").disabled = basket.length===0;
+}
+function openDrawer(){ document.getElementById("drawer").classList.add("show"); document.getElementById("overlay").classList.add("show"); }
+function closeDrawer(){ document.getElementById("drawer").classList.remove("show"); document.getElementById("overlay").classList.remove("show"); }
+document.getElementById("basketBtn").addEventListener("click", openDrawer);
+document.getElementById("closeDrawer").addEventListener("click", closeDrawer);
+document.getElementById("overlay").addEventListener("click", closeDrawer);
+const menuToggleBtn = document.getElementById("menuToggle");
+const navLinks = document.querySelector(".nav-links");
+if(menuToggleBtn && navLinks){
+  menuToggleBtn.addEventListener("click", ()=> navLinks.classList.toggle("open"));
+  navLinks.querySelectorAll("a").forEach(link=> link.addEventListener("click", ()=> navLinks.classList.remove("open")));
+  window.addEventListener("resize", ()=>{
+    if(window.innerWidth > 980) navLinks.classList.remove("open");
+  });
+}
+
+/* =====================================================
+   CHECKOUT
+===================================================== */
+const checkoutOverlay = document.getElementById("checkoutOverlay");
+document.getElementById("checkoutBtn").addEventListener("click", ()=>{
+  if(basket.length===0) return;
+  document.getElementById("checkoutFormWrap").style.display="block";
+  document.getElementById("checkoutConfirm").style.display="none";
+  checkoutOverlay.classList.add("show");
+});
+document.getElementById("submitOrderBtn").addEventListener("click", ()=>{
+  const name = document.getElementById("coName").value.trim();
+  const phone = document.getElementById("coPhone").value.trim();
+  const address = document.getElementById("coAddress").value.trim();
+  if(!name || !phone || !address){ alert(lang==="en"?"Please fill in name, phone and address.":"გთხოვთ შეავსოთ სახელი, ტელეფონი და მისამართი."); return; }
+  const notes = document.getElementById("coNotes").value.trim();
+  const total = basket.reduce((a,b)=>a+b.price*b.qty,0);
+  orders.push({
+    id: "ORD-"+(1000+orders.length+1), name, phone, address, notes,
+    items: basket.map(b=>`${b.name.en} x${b.qty}`).join(", "),
+    total, status:"New"
+  });
+  basket = [];
+  renderDrawer(); renderOrders();
+  document.getElementById("checkoutFormWrap").style.display="none";
+  document.getElementById("checkoutConfirm").style.display="block";
+  document.getElementById("coName").value=""; document.getElementById("coPhone").value="";
+  document.getElementById("coAddress").value=""; document.getElementById("coNotes").value="";
+});
+document.getElementById("closeConfirmBtn").addEventListener("click", ()=>{
+  checkoutOverlay.classList.remove("show"); closeDrawer();
+});
+
+document.getElementById("contactForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  alert(lang==="en" ? "Message sent — we'll get back to you shortly." : "შეტყობინება გაიგზავნა — მალე დაგიკავშირდებით.");
+  e.target.reset();
+});
+
+/* =====================================================
+   ADMIN
+===================================================== */
+document.getElementById("adminLink").addEventListener("click", e=>{
+  e.preventDefault();
+  document.getElementById("site").style.display="none";
+  document.getElementById("admin").classList.add("show");
+});
+document.getElementById("backToSite").addEventListener("click", e=>{
+  e.preventDefault();
+  document.getElementById("admin").classList.remove("show");
+  document.getElementById("site").style.display="block";
+});
+document.getElementById("adminLoginBtn").addEventListener("click", ()=>{
+  const pass = document.getElementById("adminPass").value;
+  if(pass === "admin123"){
+    adminIn = true;
+    document.getElementById("adminLogin").style.display="none";
+    document.getElementById("adminPanel").style.display="block";
+    renderOrders(); renderManage();
+  } else {
+    alert("Incorrect password. Try: admin123");
+  }
+});
+document.getElementById("adminLogout").addEventListener("click", ()=>{
+  adminIn = false;
+  document.getElementById("adminLogin").style.display="block";
+  document.getElementById("adminPanel").style.display="none";
+});
+function renderOrders(){
+  const body = document.getElementById("ordersBody");
+  document.getElementById("noOrders").style.display = orders.length? "none":"block";
+  body.innerHTML = orders.map(o=>`
+    <tr>
+      <td>${o.id}</td><td>${o.name}</td><td>${o.phone}</td><td>${o.items}</td><td>₾${o.total.toLocaleString()}</td>
+      <td>
+        <select class="status-select" onchange="updateStatus('${o.id}', this.value)">
+          ${["New","Contacted","Confirmed","Completed"].map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}
+        </select>
+      </td>
+    </tr>`).join("");
+}
+function updateStatus(id, status){
+  const o = orders.find(x=>x.id===id); if(o) o.status = status;
+}
+function renderManage(){
+  const body = document.getElementById("manageBody");
+  body.innerHTML = products.map(p=>`
+    <tr>
+      <td>${p.name.en}</td><td>${p.cat}</td><td>₾${p.price.toLocaleString()}</td>
+      <td><button class="btn btn-ghost btn-sm" onclick="deleteProduct('${p.id}')">Delete</button></td>
+    </tr>`).join("");
+}
+function deleteProduct(id){
+  const idx = products.findIndex(p=>p.id===id);
+  if(idx>-1) products.splice(idx,1);
+  renderManage(); renderProducts(); renderVases(); renderRock();
+}
+document.getElementById("apAddBtn").addEventListener("click", ()=>{
+  const name = document.getElementById("apName").value.trim();
+  const nameKa = document.getElementById("apNameKa").value.trim() || name;
+  const cat = document.getElementById("apCat").value;
+  const price = parseFloat(document.getElementById("apPrice").value) || 0;
+  const img = document.getElementById("apImg").value.trim() || IMG.mountain;
+  const desc = document.getElementById("apDesc").value.trim();
+  if(!name || !price){ alert("Please add at least a name and price."); return; }
+  products.push({id:"p"+Date.now(), cat, img, price, name:{en:name,ka:nameKa}, desc:{en:desc,ka:desc}});
+  document.getElementById("apName").value=""; document.getElementById("apNameKa").value="";
+  document.getElementById("apPrice").value=""; document.getElementById("apImg").value=""; document.getElementById("apDesc").value="";
+  renderManage(); renderProducts(); renderVases(); renderRock();
+});
+
+/* =====================================================
+   INIT
+===================================================== */
+applyLang();
+renderDrawer();
+</script>
+</body>
+</html>
